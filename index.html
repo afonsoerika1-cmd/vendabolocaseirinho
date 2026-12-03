@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolinhos Caseirinhos na Prática: Produção, Lucro e Venda</title>
+  <style>
+    :root {
+      --creme: #FAF4EB;
+      --creme-card: #FFFDF9;
+      --suave: #F3E9DC;
+      --ameixa: #3A1F26;
+      --ameixa-claro: #5B353F;
+      --terracota: #C85A32;
+      --terracota-escura: #A4421F;
+      --pistache: #6E8B63;
+      --pistache-bg: #EBF2E8;
+      --caramelo: #D89634;
+      --caramelo-bg: #FDF3E1;
+      --texto: #2A1B1E;
+      --texto-suave: #665257;
+      --borda: #E4D5C3;
+      --sombra: 0 10px 28px rgba(58, 31, 38, 0.09);
+      --raio: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--creme);
+      color: var(--texto);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Barra Superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 244, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ameixa);
+      line-height: 1.2;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--terracota-escura);
+    }
+
+    .btn-cta-mini {
+      background: var(--terracota);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-cta-mini:hover {
+      background: var(--terracota-escura);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--ameixa) 0%, var(--ameixa-claro) 100%);
+      color: #FFFDF9;
+      border-radius: 24px;
+      padding: 36px 26px;
+      box-shadow: var(--sombra);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill-destaque {
+      display: inline-block;
+      background: var(--caramelo);
+      color: var(--ameixa);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.45rem);
+      line-height: 1.16;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #F6ECE1;
+      margin-bottom: 18px;
+    }
+
+    .hero-checks {
+      list-style: none;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .hero-checks li::before {
+      content: "✓ ";
+      color: var(--caramelo);
+      font-weight: 900;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--terracota);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 15px 26px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(200, 90, 50, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--terracota-escura);
+      transform: translateY(-2px);
+    }
+
+    .preco-hero {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #F4DFC8;
+    }
+
+    .preco-hero strong {
+      color: var(--caramelo);
+      font-size: 1.15rem;
+    }
+
+    .hero-visual {
+      background: rgba(255, 253, 249, 0.08);
+      border: 1px solid rgba(255, 253, 249, 0.2);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    /* Seções */
+    section {
+      margin-top: 44px;
+    }
+
+    .sec-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      background: var(--caramelo-bg);
+      color: #8A5508;
+      border: 1px solid #EBC486;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+      color: var(--ameixa);
+      margin-bottom: 8px;
+    }
+
+    .sec-header p {
+      color: var(--texto-suave);
+      font-size: 0.97rem;
+    }
+
+    /* Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--creme-card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(58, 31, 38, 0.05);
+    }
+
+    .card h3 {
+      color: var(--ameixa);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.93rem;
+    }
+
+    /* Galeria Ilustrada */
+    .illus-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .illus-box {
+      width: 100%;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .illus-body {
+      padding: 18px;
+    }
+
+    .badge-mini {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .b-pistache {
+      background: var(--pistache-bg);
+      color: #36522C;
+    }
+
+    .b-terra {
+      background: #FDECE6;
+      color: var(--terracota-escura);
+    }
+
+    .b-caramelo {
+      background: var(--caramelo-bg);
+      color: #8A5508;
+    }
+
+    /* Módulos */
+    .mod-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--terracota);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Depoimentos */
+    .depo-card {
+      position: relative;
+      background: var(--creme-card);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 22px;
+    }
+
+    .estrelas {
+      color: var(--caramelo);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .depo-texto {
+      font-size: 0.94rem;
+      color: var(--texto);
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .depo-autor {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ameixa);
+      color: #FFFDF9;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .autor-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ameixa);
+    }
+
+    .autor-info span {
+      font-size: 0.8rem;
+      color: var(--pistache);
+      font-weight: 700;
+    }
+
+    /* Quebra de Objeções */
+    .obj-item {
+      background: var(--creme-card);
+      border: 1px solid var(--borda);
+      border-left: 5px solid var(--pistache);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .obj-pergunta {
+      font-weight: 800;
+      color: var(--ameixa);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    /* Oferta Final */
+    .oferta-box {
+      background: linear-gradient(135deg, #FFFDF9 0%, var(--caramelo-bg) 100%);
+      border: 2px solid var(--caramelo);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: var(--sombra);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .preco-grande {
+      margin: 16px 0;
+    }
+
+    .preco-de {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      text-decoration: line-through;
+    }
+
+    .preco-por {
+      font-size: clamp(2.4rem, 5vw, 3.3rem);
+      font-weight: 900;
+      color: var(--ameixa);
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .preco-por small {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--terracota-escura);
+    }
+
+    .oferta-lista {
+      list-style: none;
+      max-width: 520px;
+      margin: 18px auto 24px;
+      text-align: left;
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .oferta-lista li::before {
+      content: "✔ ";
+      color: var(--pistache);
+      font-weight: 900;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--creme-card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    summary {
+      font-weight: 800;
+      color: var(--ameixa);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--terracota);
+      font-weight: 800;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--texto-suave);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        Bolinhos Caseirinhos na Prática
+        <span>Produção, Lucro e Venda</span>
+      </div>
+      <a href="https://pay.kiwify.com.br/hV1q34U" target="_blank" rel="noopener noreferrer" class="btn-cta-mini">
+        Quero por R$ 9,90
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero" style="margin-top: 22px;">
+      <div>
+        <span class="pill-destaque">Acesso Imediato • Passo a Passo Completo</span>
+        <h1>Transforme Bolinhos Caseirinhos em Renda Extra Real Sem Achismo</h1>
+        <p>
+          Aprenda a assar bolinhos fofinhos que não ressecam, acertar o ponto das coberturas que dão água na boca, calcular seu lucro real e vender todos os dias pelo WhatsApp e redes sociais.
+        </p>
+        <ul class="hero-checks">
+          <li>6 módulos práticos: do zero à padronização profissional</li>
+          <li>22 receitas testadas (massas base, clássicos, cremosos, frutas e caldas)</li>
+          <li>Guia de validade, calculadora de custos, kits sazonais e textos de venda</li>
+        </ul>
+        <a href="https://pay.kiwify.com.br/hV1q34U" target="_blank" rel="noopener noreferrer" class="btn-cta">
+          Garantir Meu Acesso por R$ 9,90
+        </a>
+        <div class="preco-hero">
+          Pagamento único de <strong>R$ 9,90</strong> na Kiwify • Sem mensalidades
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 340 290" width="100%" style="max-width: 320px; height: auto;">
+          <rect x="14" y="14" width="312" height="262" rx="22" fill="#FAF4EB" />
+          <circle cx="72" cy="64" r="28" fill="#FDF3E1" />
+          <circle cx="274" cy="224" r="34" fill="#EBF2E8" />
+          <!-- Bolinho Esquerda -->
+          <path d="M52 165 L64 218 L124 218 L136 165 Z" fill="#D89634" />
+          <path d="M48 165 Q94 128 140 165 Z" fill="#F3D6B3" />
+          <path d="M58 156 Q94 134 130 156 Q124 176 112 165 Q98 182 84 166 Q68 178 58 156 Z" fill="#4A252B" />
+          <circle cx="94" cy="143" r="6" fill="#C85A32" />
+          <!-- Bolinho Centro Destaque -->
+          <path d="M122 146 L136 218 L206 218 L220 146 Z" fill="#C85A32" />
+          <path d="M116 146 Q171 98 226 146 Z" fill="#F7DFC2" />
+          <path d="M126 136 Q171 106 216 136 Q210 164 195 150 Q176 172 158 150 Q140 168 126 136 Z" fill="#FFFDF9" />
+          <path d="M142 126 Q171 112 200 126" stroke="#D89634" stroke-width="5" fill="none" stroke-linecap="round" />
+          <circle cx="171" cy="116" r="7" fill="#6E8B63" />
+          <!-- Bolinho Direita -->
+          <path d="M206 165 L218 218 L278 218 L290 165 Z" fill="#6E8B63" />
+          <path d="M202 165 Q248 128 294 165 Z" fill="#F3D6B3" />
+          <path d="M214 156 Q248 134 282 156 Q274 174 260 164 Q246 178 232 164 Q220 174 214 156 Z" fill="#D89634" />
+          <!-- Selo Preço -->
+          <rect x="74" y="232" width="192" height="32" rx="16" fill="#3A1F26" />
+          <text x="170" y="253" text-anchor="middle" fill="#D89634" font-family="sans-serif" font-weight="800" font-size="13">
+            22 RECEITAS + LUCRO REAL
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ILUSTRAÇÃO DO QUE VOCÊ VAI RECEBER -->
+    <section>
+      <div class="sec-header">
+        <span class="sec-tag">Por Dentro do Material</span>
+        <h2>Tudo o Que Você Vai Encontrar Dentro do Curso</h2>
+        <p>Um guia visual, direto ao ponto e organizado para você aplicar na cozinha já na primeira fornada.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- Card 1 -->
+        <article class="card illus-card">
+          <div class="illus-box" style="background: #FDF3E1;">
+            <svg viewBox="0 0 220 140" width="200" height="130" aria-hidden="true">
+              <rect x="28" y="48" width="44" height="54" rx="6" fill="#C85A32" />
+              <ellipse cx="50" cy="48" rx="24" ry="12" fill="#F6D7B0" />
+              <ellipse cx="50" cy="44" rx="18" ry="8" fill="#4A252B" />
+              <rect x="88" y="38" width="44" height="64" rx="6" fill="#D89634" />
+              <ellipse cx="110" cy="38" rx="24" ry="12" fill="#F6D7B0" />
+              <ellipse cx="110" cy="34" rx="18" ry="8" fill="#FFFDF9" />
+              <rect x="148" y="48" width="44" height="54" rx="6" fill="#6E8B63" />
+              <ellipse cx="170" cy="48" rx="24" ry="12" fill="#F6D7B0" />
+              <ellipse cx="170" cy="44" rx="18" ry="8" fill="#C85A32" />
+            </svg>
+          </div>
+          <div class="illus-body">
+            <span class="badge-mini b-caramelo">22 Receitas Testadas</span>
+            <h3>Massas Base, Clássicos e Cremosos</h3>
+            <p>Cenoura com chocolate, Ninho com Nutella, churros, fubá com goiabada, brigadeiro, limão, frutas e muito mais.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card illus-card">
+          <div class="illus-box" style="background: #FDECE6;">
+            <svg viewBox="0 0 220 140" width="200" height="130" aria-hidden="true">
+              <path d="M68 62 L78 112 L142 112 L152 62 Z" fill="#3A1F26" />
+              <path d="M62 62 Q110 24 158 62 Z" fill="#F3D6B3" />
+              <path d="M72 52 Q110 30 148 52 Q144 84 132 66 Q118 92 106 66 Q92 88 80 66 Q74 78 72 52 Z" fill="#C85A32" />
+              <circle cx="110" cy="40" r="6" fill="#D89634" />
+            </svg>
+          </div>
+          <div class="illus-body">
+            <span class="badge-mini b-terra">Acabamento Profissional</span>
+            <h3>Coberturas e Caldas no Ponto Certo</h3>
+            <p>Aprenda o ponto exato da calda que dá brilho e cremosidade sem escorrer na caixa nem endurecer no dia seguinte.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card illus-card">
+          <div class="illus-box" style="background: #EBF2E8;">
+            <svg viewBox="0 0 220 140" width="200" height="130" aria-hidden="true">
+              <rect x="52" y="24" width="116" height="92" rx="14" fill="#FFFDF9" stroke="#6E8B63" stroke-width="3" />
+              <rect x="68" y="38" width="84" height="22" rx="6" fill="#EBF2E8" />
+              <text x="110" y="53" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#36522C">LUCRO REAL</text>
+              <circle cx="82" cy="80" r="9" fill="#D89634" />
+              <circle cx="110" cy="80" r="9" fill="#C85A32" />
+              <circle cx="138" cy="80" r="9" fill="#6E8B63" />
+              <rect x="68" y="96" width="84" height="10" rx="5" fill="#3A1F26" />
+            </svg>
+          </div>
+          <div class="illus-body">
+            <span class="badge-mini b-pistache">Ferramentas Práticas</span>
+            <h3>Calculadora, Validade e Mensagens</h3>
+            <p>Simule custos e margem por fornada, consulte tabela de congelamento e copie textos prontos para vender no WhatsApp.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 MÓDULOS -->
+    <section>
+      <div class="sec-header">
+        <span class="sec-tag">Conteúdo Completo</span>
+        <h2>O Que Você Vai Aprender nos 6 Módulos</h2>
+        <p>Estruturado em etapas simples para você estudar rápido e colocar em prática no mesmo dia.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="mod-num">Módulo 1</div>
+          <h3>Base, Forminhas e Organização</h3>
+          <p>Escolha das forminhas forneáveis, utensílios essenciais, controle de forno e padronização de gramatura para assar por igual.</p>
+        </div>
+        <div class="card">
+          <div class="mod-num">Módulo 2</div>
+          <h3>22 Receitas e Coberturas</h3>
+          <p>3 massas base coringas, 6 clássicos, 5 cremosos, 4 frutas/especiarias e 4 coberturas e caldas com ponto seguro.</p>
+        </div>
+        <div class="card">
+          <div class="mod-num">Módulo 3</div>
+          <h3>Conservação e Validade</h3>
+          <p>Como embalar sem ressecar, prazos em temperatura ambiente e geladeira, e técnicas de congelamento sem perda de qualidade.</p>
+        </div>
+        <div class="card">
+          <div class="mod-num">Módulo 4</div>
+          <h3>Custos e Precificação</h3>
+          <p>Como calcular custo unitário real, incluir embalagens e taxas, montar um cardápio enxuto e definir preços lucrativos.</p>
+        </div>
+        <div class="card">
+          <div class="mod-num">Módulo 5</div>
+          <h3>Kits Sazonais e Combos</h3>
+          <p>Montagem de caixinhas de 2, 4 e 6 unidades e lembrancinhas para datas comemorativas que aumentam o valor de cada pedido.</p>
+        </div>
+        <div class="card">
+          <div class="mod-num">Módulo 6</div>
+          <h3>Divulgação e Vendas</h3>
+          <p>Como tirar fotos apetitosas com o celular, divulgar pronta-entrega e encomendas e usar mensagens de recompra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATOS DE QUEM COMPROU -->
+    <section>
+      <div class="sec-header">
+        <span class="sec-tag">Resultados na Prática</span>
+        <h2>Quem Aplicou Já Está Fazendo Dinheiro com Caseirinhos</h2>
+        <p>Veja o que dizem pessoas que começaram com o método para complementar a renda em casa.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="depo-card">
+          <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+          <p class="depo-texto">
+            "Eu tinha medo de errar o ponto e perder ingredientes. Fiz a massa branca e a cobertura de Ninho logo no primeiro fim de semana e vendi 18 bolinhos só no grupo do condomínio!"
+          </p>
+          <div class="depo-autor">
+            <div class="avatar">CM</div>
+            <div class="autor-info">
+              <strong>Camila Martins</strong>
+              <span>Vendeu 18 unidades na 1ª semana</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="depo-card">
+          <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+          <p class="depo-texto">
+            "Eu já fazia bolos em casa, mas cobrava no chute e não via o dinheiro sobrar. A parte de precificação e as caixinhas de 4 unidades mudaram completamente meu lucro."
+          </p>
+          <div class="depo-autor">
+            <div class="avatar">RS</div>
+            <div class="autor-info">
+              <strong>Renata Souza</strong>
+              <span>Aumentou o lucro com kits de 4 un.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="depo-card">
+          <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+          <p class="depo-texto">
+            "Por R$ 9,90 entrega muito mais que curso caro cheio de enrolação. Usei as mensagens prontas de WhatsApp na sexta-feira e fechei encomendas para o café da tarde inteiro."
+          </p>
+          <div class="depo-autor">
+            <div class="avatar">JP</div>
+            <div class="autor-info">
+              <strong>Juliana Pereira</strong>
+              <span>Renda extra trabalhando de casa</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUEBRA DE OBJEÇÕES -->
+    <section>
+      <div class="sec-header">
+        <span class="sec-tag">Sem Dúvidas para Começar</span>
+        <h2>Ainda em Dúvida se Esse Curso É para Você?</h2>
+        <p>Veja as respostas sinceras para as principais travas de quem quer começar a vender bolinhos.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="obj-item">
+          <div class="obj-pergunta">“Nunca vendi nada na vida e tenho medo de errar a receita.”</div>
+          <p>O curso traz 3 massas base fáceis de acertar e dicas específicas para iniciantes em cada receita, mostrando exatamente como evitar que o bolo sole ou resseque.</p>
+        </div>
+
+        <div class="obj-item">
+          <div class="obj-pergunta">“Não tenho batedeira planetária nem equipamentos caros.”</div>
+          <p>Você consegue produzir todas as receitas usando utensílios simples que já tem na cozinha de casa, liquidificador ou batedeira comum e forno convencional.</p>
+        </div>
+
+        <div class="obj-item">
+          <div class="obj-pergunta">“Tenho pouco tempo no dia a dia.”</div>
+          <p>Com as massas base coringas e o guia de congelamento, você organiza a produção em lotes rápidos e monta os sabores sem passar o dia inteiro na cozinha.</p>
+        </div>
+
+        <div class="obj-item">
+          <div class="obj-pergunta">“E se eu não souber cobrar ou divulgar?”</div>
+          <p>Você recebe calculadora pronta de custo e lucro, sugestões de kits com maior margem e modelos de mensagens prontas para copiar, colar e vender no WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA R$ 9,90 -->
+    <section id="oferta">
+      <div class="oferta-box">
+        <span class="sec-tag">Oferta Especial de Acesso</span>
+        <h2 style="color: var(--ameixa); font-size: clamp(1.45rem, 3vw, 2rem); margin-top: 6px;">
+          Comece Hoje Mesmo no Bolinhos Caseirinhos na Prática
+        </h2>
+        <p style="color: var(--texto-suave); margin-top: 6px;">
+          Tudo organizado em um só lugar para você consultar no celular ou computador sempre que for produzir.
+        </p>
+
+        <div class="preco-grande">
+          <div class="preco-de">De R$ 47,00 por apenas</div>
+          <div class="preco-por"><small>R$</small> 9,90</div>
+          <div style="font-size: 0.88rem; color: var(--pistache); font-weight: 800;">
+            Pagamento único • Acesso liberado logo após a confirmação
+          </div>
+        </div>
+
+        <ul class="oferta-lista">
+          <li>6 Módulos completos: produção, validade, lucro, kits e vendas</li>
+          <li>22 Receitas testadas com passo a passo e ponto de forno</li>
+          <li>Calculadora interativa de custo unitário e margem de lucro</li>
+          <li>Guia rápido de armazenamento, validade e congelamento</li>
+          <li>Checklist de produção + mensagens prontas para WhatsApp</li>
+        </ul>
+
+        <a href="https://pay.kiwify.com.br/hV1q34U" target="_blank" rel="noopener noreferrer" class="btn-cta" style="width: 100%; max-width: 420px;">
+          Comprar Agora por R$ 9,90
+        </a>
+
+        <p style="margin-top: 12px; font-size: 0.82rem; color: var(--texto-suave);">
+          Compra 100% segura processada pela Kiwify • Liberação imediata no Pix ou Cartão
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="sec-header">
+        <span class="sec-tag">Perguntas Frequentes</span>
+        <h2>Dúvidas Comuns</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Como recebo o acesso depois de pagar os R$ 9,90?</summary>
+          <p>Assim que o pagamento é confirmado na Kiwify (no Pix ou cartão é na hora), você recebe as instruções e o link de acesso diretamente no seu e-mail cadastrado na compra.</p>
+        </details>
+        <details>
+          <summary>Consigo acessar pelo celular enquanto estou na cozinha?</summary>
+          <p>Sim! O material foi pensado para abrir perfeitamente no celular, tablet ou computador, com navegação rápida entre receitas, calculadora e checklist.</p>
+        </details>
+        <details>
+          <summary>O valor de R$ 9,90 é mensalidade?</summary>
+          <p>Não. É pagamento único de R$ 9,90, sem cobranças recorrentes ou taxas escondidas.</p>
+        </details>
+        <details>
+          <summary>Serve para quem já faz bolos e quer melhorar as vendas?</summary>
+          <p>Sim! Além das 22 receitas e coberturas estáveis para entrega, o material traz calculadora de lucro real, padronização de gramatura, kits sazonais e roteiros de recompra.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      Bolinhos Caseirinhos na Prática: Produção, Lucro e Venda • Todos os direitos reservados
+    </footer>
+
+  </main>
+
+</body>
+</html>
